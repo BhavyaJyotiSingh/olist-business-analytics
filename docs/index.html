@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olist E-Commerce Business Analysis</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+    header {
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+    }
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 44px 0 12px;
+      letter-spacing: -0.01em;
+    }
+    p { margin: 0 0 16px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn:hover { opacity: 0.9; text-decoration: none; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 24px 0 8px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+    figure {
+      margin: 20px 0 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    figcaption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .note {
+      font-size: 0.92rem;
+      color: var(--muted);
+      border-left: 3px solid var(--border);
+      padding-left: 14px;
+      margin: 20px 0;
+    }
+    ol { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Olist E-Commerce Business Analysis</h1>
+      <p>
+        A business analysis of 99,441 historical orders from the Brazilian marketplace Olist, looking at where revenue concentrates, why deliveries run late, how often customers return, and what shows up in low review scores.
+      </p>
+      <div class="links">
+        <a class="btn btn-primary" href="https://github.com/BhavyaJyotiSingh/olist-business-analytics/blob/main/olist_analytics.ipynb">Open Notebook on GitHub</a>
+        <a class="btn" href="https://github.com/BhavyaJyotiSingh/olist-business-analytics">View Repository</a>
+        <a class="btn" href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Kaggle Dataset</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Overview</h2>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-label">Total Orders</div>
+          <div class="kpi-value">99,441</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Delivered Orders</div>
+          <div class="kpi-value">96,478 (97.0%)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Delivered GMV</div>
+          <div class="kpi-value">BRL 15.42M</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Delivered AOV</div>
+          <div class="kpi-value">BRL 159.83</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Late-Delivery Rate</div>
+          <div class="kpi-value">8.1%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Average Review</div>
+          <div class="kpi-value">4.16 / 5</div>
+        </div>
+      </div>
+      <p class="note">
+        Gross order value (<code>price + freight_value</code>) measures sales rather than profit, since the dataset has no product cost or ad spend data. Delivery and review comparisons reflect historical associations rather than controlled experiments.
+      </p>
+    </section>
+
+    <section>
+      <h2>1. Order Fulfillment &amp; Monthly Trends</h2>
+      <p>
+        Delivered orders climbed steadily through 2017, peaking around November (Black Friday) before leveling off above BRL 1M per month in early 2018. Late deliveries spiked during the November 2017 volume surge and again in February–March 2018, reaching over 21% before settling back down.
+      </p>
+      <figure>
+        <img src="charts/01_funnel_and_monthly_trends.png" alt="Order fulfillment funnel, monthly delivered GMV, and monthly late-delivery rate" />
+        <figcaption>Fulfillment status breakdown, monthly delivered GMV, and late-delivery rate for months with at least 100 orders.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>2. Category Concentration (80/20 Pareto)</h2>
+      <p>
+        Out of 74 product categories, 18 account for roughly 80% of delivered GMV. Health and beauty (BRL 1.41M), watches and gifts (BRL 1.26M), and bed, bath, and table (BRL 1.23M) lead total sales.
+      </p>
+      <figure>
+        <img src="charts/02_category_pareto.png" alt="Top 15 categories by delivered GMV and cumulative Pareto curve" />
+        <figcaption>Top 15 categories by delivered GMV with the cumulative 80% Pareto threshold.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>3. Delivery SLA Bottlenecks</h2>
+      <p>
+        Delays are unevenly spread across regions and shipping lanes. Among states with at least 1,000 eligible deliveries, Cear&aacute;, Bahia, and Rio de Janeiro have the highest late rates (13%–15%), compared to under 6% in S&atilde;o Paulo, Minas Gerais, and Paran&aacute;.
+      </p>
+      <p>
+        Cross-state orders (60,961 orders) average 15.2 delivery days and run late 9.4% of the time, compared to 8.0 days and 6.1% late for same-state orders (34,234 orders). Multi-seller orders (1,275 orders) show a 1.4% late rate largely because their estimated delivery window is much wider (25.4 days estimated vs. 9.1 days actual).
+      </p>
+      <figure>
+        <img src="charts/03_delivery_sla_bottlenecks.png" alt="Late-delivery rate by state and shipping scope" />
+        <figcaption>Late-delivery rates across high-volume states and shipping scopes.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>4. Customer Retention &amp; Payment Mix</h2>
+      <p>
+        Across 93,358 unique customers with delivered orders, only 2,801 (3.0%) placed a second delivered order in the observed window, with a median of 29 days (mean 81 days) between their first and second purchase. High-value one-time buyers (top spend quartile, single order) generate BRL 8.43M—more than half of all delivered GMV. Credit cards dominate across every order-value quartile, while boleto usage drops as order value rises.
+      </p>
+      <figure>
+        <img src="charts/04_customer_segments_and_payments.png" alt="Total GMV by customer segment and payment mix by order-value quartile" />
+        <figcaption>Total delivered GMV by customer segment and payment method share across order-value quartiles.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>5. Late Deliveries &amp; Review Scores</h2>
+      <p>
+        Late orders (n = 7,661) average a 2.57 review score compared to 4.29 for on-time orders (n = 88,163), a difference of &minus;1.73 points (Mann–Whitney U test, <code>p &lt; 0.001</code>). Nearly half of late deliveries receive a 1-star rating, while over 60% of on-time deliveries receive 5 stars.
+      </p>
+      <figure>
+        <img src="charts/05_late_vs_ontime_reviews.png" alt="Review score distribution for on-time vs late deliveries" />
+        <figcaption>Share of review scores (1 to 5) within on-time and late delivery groups.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>6. What Customers Write in Reviews</h2>
+      <p>
+        Unhappy customers are much more likely to leave written comments: 77% of 1-star reviews include text, compared to 36% of 5-star reviews. The most frequent terms in 1–2 star comments center on non-delivery (<em>n&atilde;o recebi</em>, <em>entrega</em>, <em>entregue</em>), while 4–5 star comments repeatedly praise arriving ahead of schedule (<em>antes prazo</em>, <em>recomendo</em>, <em>qualidade</em>).
+      </p>
+      <figure>
+        <img src="charts/06_review_keywords.png" alt="Top Portuguese terms in 1-2 star vs 4-5 star reviews" />
+        <figcaption>Most frequent terms and bigrams in Portuguese customer comments.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>7. Recommendations</h2>
+      <ol>
+        <li>Recalibrate estimated delivery dates and carrier routing on cross-state lanes, especially into high-delay states such as CE, BA, and RJ.</li>
+        <li>Review high-volume sellers (&ge; 30 delivered orders) with late rates above 25% and low average review scores.</li>
+        <li>Run targeted second-purchase campaigns for high-value one-time buyers within 30 days of delivery, matching the median repeat window.</li>
+      </ol>
+    </section>
+
+    <footer>
+      Built with Python (Pandas, SciPy, scikit-learn, Matplotlib, Seaborn) from the public Olist dataset. All analysis code and sanity checks live in <a href="https://github.com/BhavyaJyotiSingh/olist-business-analytics/blob/main/olist_analytics.ipynb">olist_analytics.ipynb</a>.
+    </footer>
+  </main>
+</body>
+</html>
